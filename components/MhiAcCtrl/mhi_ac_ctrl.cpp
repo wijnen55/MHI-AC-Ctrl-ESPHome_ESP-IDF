@@ -139,7 +139,7 @@ bool MhiAcCtrl::is_homeassistant_api_connected_() const {
   }
 
   for (const auto& client : api::global_api_server->active_clients()) {
-    if (client == nullptr || client->is_marked_for_removal() || !client->is_connection_setup()) {
+    if (client == nullptr || client->is_marked_for_removal() || !client->is_authenticated()) {
       continue;
     }
 
